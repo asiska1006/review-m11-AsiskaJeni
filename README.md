@@ -4,6 +4,20 @@
 **NPM:** 1052600007<br>
 **Mata kuliah:** Implementation of AI
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/asiska1006/review-m11-AsiskaJeni/blob/main/Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb)
+
+## Isi Repo
+
+- `README.md`: review paper dan repositori acuan (dokumen ini)
+- `Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb`: notebook uji coba di Google Colab (percobaan 1 dan 2)
+- `images/`: screenshot hasil uji coba yang dipakai di README
+
+## Cara Menjalankan Notebook
+
+1. Klik tombol **Open in Colab** di atas, atau buka file notebook lalu klik **Open in Colab**.
+2. Pilih **Runtime → Change runtime type → T4 GPU**.
+3. Pilih **Runtime → Run all**. Sel di bagian 2 sengaja menampilkan error dari kode asli. Jika eksekusi berhenti di situ, klik sel di bagian 3 lalu pilih **Runtime → Run cell and below**.
+
 ---
 
 ## 1. Deskripsi Permasalahan
