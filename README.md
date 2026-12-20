@@ -1,47 +1,39 @@
-# Review M11: Klasifikasi Tingkat Kematangan Tandan Buah Segar (TBS) Kelapa Sawit dengan CNN
+# Review Paper dan GitHub: Klasifikasi Tingkat Kematangan Tandan Buah Segar (TBS) Kelapa Sawit dengan CNN
 
 **Nama:** Asiska Jeni<br>
 **NPM:** 1052600007<br>
-**Mata kuliah:** Implementation of AI
+**Mata kuliah:** Implementation of AI – Pertemuan 11
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/asiska1006/review-m11-AsiskaJeni/blob/main/Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb)
 
-## Isi Repo
-
-- `README.md`: review paper dan repositori acuan
-- `Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb`: notebook uji coba saya di Google Colab
-- `images/`: screenshot hasil uji coba
-
-## Cara Menjalankan Notebook
-
-1. Klik tombol **Open in Colab** di atas.
-2. Ganti runtime ke GPU lewat **Runtime → Change runtime type → T4 GPU**.
-3. Pilih **Runtime → Run all**. Sel di bagian 2 memang sengaja dibiarkan error (itu kode asli dari repo acuan). Kalau eksekusinya berhenti di situ, klik sel di bagian 3 lalu pilih **Runtime → Run cell and below**.
-
 ---
 
-## 1. Deskripsi Permasalahan
+## 1. Permasalahan
 
 Kelapa sawit adalah salah satu komoditas perkebunan terbesar di Indonesia. Kualitas minyak sawit sangat bergantung pada kematangan tandan buah segar (TBS) yang dipanen. Kalau buahnya masih mentah, kandungan minyaknya sedikit. Kalau terlalu matang atau sudah busuk, kadar asam lemak bebasnya naik dan mutu minyaknya jadi turun.
 
 Di pabrik, kematangan TBS biasanya dinilai secara manual oleh petugas sortasi dengan melihat warna buah dan jumlah buah yang sudah lepas dari tandannya (brondolan). Masalahnya, penilaian seperti ini bisa beda-beda antara satu petugas dengan petugas lain. Petugas juga bisa capek kalau truk yang datang banyak, dan prosesnya jadi lambat.
 
-Dari situ saya tertarik melihat bagaimana masalah ini bisa dibantu dengan Deep Learning. Idenya sederhana: foto TBS dimasukkan ke model, lalu model menentukan tingkat kematangannya. Data yang dipakai berupa **gambar (citra RGB)**.
+Dari situ saya tertarik melihat bagaimana masalah ini bisa dibantu dengan Deep Learning. Idenya sederhana: foto TBS dimasukkan ke model, lalu model menentukan tingkat kematangannya.
 
-## 2. Referensi yang Direview
+**Jenis data:** gambar (citra RGB)
+
+## 2. Referensi
 
 | | |
 |---|---|
-| **Paper** | Suharjito, Junior, F. A., Koeswandy, Y. P., Debi, Nurhayati, P. W., Asrol, M., & Marimin. (2023). *Annotated Datasets of Oil Palm Fruit Bunch Piles for Ripeness Grading Using Deep Learning.* Scientific Data, 10, 72. |
-| **DOI** | [10.1038/s41597-023-01958-x](https://doi.org/10.1038/s41597-023-01958-x) |
-| **Repositori acuan** | [github.com/ryanalpha/ripeness-palm-oil](https://github.com/ryanalpha/ripeness-palm-oil) |
+| **Judul paper** | Annotated Datasets of Oil Palm Fruit Bunch Piles for Ripeness Grading Using Deep Learning |
+| **Penulis & tahun** | Suharjito, F. A. Junior, Y. P. Koeswandy, Debi, P. W. Nurhayati, M. Asrol, & Marimin (2023) |
+| **Jurnal / konferensi** | Scientific Data, Vol. 10, Artikel 72 |
+| **DOI / link paper** | https://doi.org/10.1038/s41597-023-01958-x |
+| **Repositori GitHub** | https://github.com/ryanalpha/ripeness-palm-oil |
 | **Notebook yang dicoba** | `MobileNetV1.ipynb` (di repo juga ada `LeNet.ipynb`, `Alexnet.ipynb`, dan `MobileNetV2.ipynb`) |
 
 Saya memilih paper ini karena penelitinya dari Indonesia dan datanya diambil langsung di pabrik kelapa sawit di Kalimantan Selatan. Paper ini membagi TBS ke dalam 6 kelas: *unripe* (mentah), *under-ripe* (kurang matang), *ripe* (matang), *overripe* (terlalu matang), *empty bunch* (tandan kosong), dan *abnormal*.
 
 Untuk repositorinya, saya memakai repo `ryanalpha/ripeness-palm-oil` karena kelas yang dipakai sama persis (6 kelas) dan fotonya juga mirip, yaitu tandan sawit yang diletakkan di tanah. Bedanya, repo ini bukan kode resmi dari penulis paper. Paper memakai deteksi objek (YOLOv4), sedangkan repo memakai klasifikasi gambar (MobileNet, AlexNet, LeNet). Perbedaan ini saya bahas lagi di bagian kelebihan, keterbatasan, dan insight.
 
-## 3. Ringkasan Metode
+## 3. Metode
 
 ### 3.1 Metode pada paper (deteksi objek dengan YOLOv4)
 
@@ -105,21 +97,19 @@ Akurasi ujinya **73%** dengan macro F1 **0,70**. Di README repo tertulis akurasi
 
 Kalau dilihat dari *confusion matrix*, kelas dengan indeks 3 paling sering salah (recall hanya 0,33), dan kebanyakan tertukar dengan kelas di sebelahnya. Kalau urutan kelasnya mengikuti nama folder secara alfabetis (default Keras), kelas itu adalah **underripe**. Menurut saya ini wajar, karena warna buah yang kurang matang memang berada di antara mentah dan matang.
 
-## 5. Kelebihan dan Keterbatasan
-
-### Kelebihan
+## 5. Kelebihan
 
 Menurut saya, kelebihan terbesar paper ini adalah datanya yang dekat dengan kondisi asli di Indonesia. Datanya diambil langsung di pabrik, dan kelasnya juga lengkap sampai ke tandan kosong dan buah abnormal, yang sering tidak ada di dataset lain. Datasetnya juga dibuka untuk umum, jadi bisa dipakai peneliti lain. Pendekatan deteksi objek di paper juga lebih cocok dengan kondisi di pabrik, karena TBS di sana memang datang bertumpuk, bukan satu per satu.
 
 Dari sisi repo, kodenya pendek dan cukup mudah dipahami untuk pemula karena memakai Keras. Repo ini juga membandingkan beberapa model sekaligus, dari LeNet sampai MobileNet. Selain itu, di dalam repo ada sampel data sekitar 300 gambar, jadi notebook-nya bisa langsung dicoba tanpa harus mencari dataset sendiri.
 
-### Keterbatasan
+## 6. Keterbatasan
 
 Hasil di paper sangat tinggi (F1 0,98–0,99), tapi menurut saya perlu dilihat lebih hati-hati. Gambarnya diambil dari video, jadi gambar yang berurutan pasti sangat mirip. Kalau gambar yang hampir sama masuk ke data latih dan data uji sekaligus, skornya bisa terlihat lebih bagus dari kemampuan model yang sebenarnya. Selain itu, semua video direkam siang hari saat cerah di halaman pabrik. Penulis sendiri menyebut hasilnya bisa turun kalau dipakai di kebun yang latarnya lebih ramai. Jumlah data tandan kosong dan buah abnormal juga lebih sedikit dibanding kelas lain, dan datanya tidak diberi augmentasi.
 
 Repo acuannya juga punya beberapa kekurangan. README-nya sangat singkat, dan tidak dijelaskan dari mana dataset lengkapnya (sekitar 4.100 gambar). Dataset lengkap itu juga tidak diunggah, hanya sampelnya saja. Akurasi yang ditulis di README (80%) juga berbeda dengan output notebook (73%). Kodenya pun sudah usang: path folder masih path Windows di komputer pembuatnya, dan beberapa sintaks Keras-nya sudah tidak bisa dipakai di versi sekarang. Terakhir, karena repo ini memakai klasifikasi, model hanya cocok untuk foto yang berisi satu tandan. Kalau dalam satu foto ada beberapa tandan, model tidak bisa memisahkannya.
 
-## 6. Insight yang Saya Peroleh
+## 7. Insight
 
 1. Satu masalah yang sama ternyata bisa diselesaikan dengan cara yang berbeda. Kematangan TBS bisa dijadikan masalah klasifikasi atau deteksi objek. Klasifikasi lebih sederhana dan ringan, tapi fotonya harus rapi dan berisi satu tandan. Deteksi objek lebih rumit, tapi lebih sesuai dengan kondisi di pabrik.
 2. Skor yang tinggi belum tentu berarti modelnya bagus. Paper mendapat F1 hampir sempurna, sedangkan repo hanya sekitar 73%. Bedanya bukan cuma di model, tapi juga di cara data dibagi. Saya jadi lebih paham kenapa data latih dan data uji harus benar-benar terpisah, apalagi kalau datanya berasal dari video.
@@ -128,17 +118,17 @@ Repo acuannya juga punya beberapa kekurangan. README-nya sangat singkat, dan tid
 5. Setting training ternyata sama pentingnya dengan model. Waktu saya coba sendiri di Colab, model dan data yang sama hanya mendapat akurasi 13,6% dengan setting asli, tapi naik jadi 59,3% setelah optimizer diganti Adam dan bobot MobileNet dibekukan. Tapi akurasi latih yang langsung 100% juga menunjukkan bahwa kalau datanya sedikit, model gampang sekali menghafal.
 6. Mencoba menjalankan kode orang lain ternyata tidak selalu lancar. Versi library, path folder, dan ketersediaan data bisa jadi kendala. Dari sini saya belajar pentingnya dokumentasi yang jelas di sebuah repositori.
 
-## 7. Uji Coba Notebook di Google Colab
+## 8. Uji Coba di Google Colab
 
-Notebook acuan yang saya coba adalah `MobileNetV1.ipynb` dari repo `ryanalpha/ripeness-palm-oil`. Notebook uji coba saya bisa dibuka lewat tombol **Open in Colab** di bagian atas README ini. Saya menjalankannya di Google Colab dengan GPU T4.
+Notebook acuan yang saya coba adalah `MobileNetV1.ipynb` dari repo `ryanalpha/ripeness-palm-oil`. Notebook uji coba saya ada di repo ini (`Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb`) dan bisa dibuka lewat tombol **Open in Colab** di bagian atas README. Saya menjalankannya di Google Colab dengan GPU T4.
 
-### 7.1 Menyiapkan repositori dan data
+### 8.1 Menyiapkan repositori dan data
 
 Pertama, saya clone repo acuan ke Colab lalu mengekstrak file `palm_oil_train_data.zip`. Isinya 6 folder sesuai kelas kematangan.
 
 ![Clone repositori dan ekstrak dataset](images/01_clone_dataset.png)
 
-### 7.2 Kode asli langsung error
+### 8.2 Kode asli langsung error
 
 Waktu saya jalankan baris import dari notebook asli, langsung muncul error `ModuleNotFoundError: No module named 'keras.layers.core'`. Ini karena notebook-nya dibuat dengan Keras versi lama, sedangkan Colab sekarang sudah memakai versi baru. Selain itu ada beberapa bagian lain yang juga harus diganti:
 
@@ -148,13 +138,13 @@ Waktu saya jalankan baris import dari notebook asli, langsung muncul error `Modu
 
 ![Error saat menjalankan kode asli](images/02_error_kode_asli.png)
 
-### 7.3 Perbaikan yang saya lakukan
+### 8.3 Perbaikan yang saya lakukan
 
 Import-nya saya ganti ke `tensorflow.keras`, argumen `lr` saya ganti `learning_rate`, dan datanya saya ambil dari sampel `palm_oil_train_data` (301 gambar). Sampel ini tidak dipisah ke folder training, validation, dan testing, jadi saya bagi sendiri 80:20 dengan `validation_split=0.2`. Hasilnya 242 gambar latih dan 59 gambar validasi.
 
 ![Memuat data](images/03_load_data.png)
 
-### 7.4 Percobaan 1: setting sama dengan notebook asli
+### 8.4 Percobaan 1: setting sama dengan notebook asli
 
 Di percobaan pertama, model dan setting-nya saya samakan dengan notebook asli: MobileNet dari ImageNet, tiga lapisan Dense (1024–1024–512), dan optimizer SGD dengan learning rate 0,0001. Bedanya, saya hanya melatihnya 30 epoch.
 
@@ -168,7 +158,7 @@ Hasilnya kurang bagus. Akurasi latihnya cuma naik pelan sampai 34,7%, dan akuras
 
 Menurut saya penyebabnya adalah learning rate SGD yang terlalu kecil untuk data sesedikit ini. Di notebook asli, model dilatih 79 epoch dengan 106 langkah per epoch, jadi totalnya sekitar 8.400 langkah. Di percobaan saya, satu epoch cuma 8 langkah, jadi totalnya hanya 240 langkah. Modelnya belum sempat belajar banyak.
 
-### 7.5 Percobaan 2: bobot MobileNet dibekukan dan optimizer Adam
+### 8.5 Percobaan 2: bobot MobileNet dibekukan dan optimizer Adam
 
 Karena hasil percobaan 1 jelek, saya coba mengubah beberapa hal:
 
@@ -182,7 +172,7 @@ Karena hasil percobaan 1 jelek, saya coba mengubah beberapa hal:
 
 Akurasi validasinya naik jadi **59,3%** (macro F1 0,59). Kelas yang paling mudah dikenali adalah *emptybunch* dan *ripe* (F1 0,70). Yang paling susah adalah *upnormal* atau buah abnormal (F1 0,32), yang sering tertukar dengan *emptybunch* dan *unripe*. Tapi akurasi latihnya sudah 100% sejak epoch ke-9, sementara akurasi validasinya hanya di kisaran 55–65%. Ini tanda model **overfitting**, karena data latihnya cuma 242 gambar.
 
-### 7.6 Ringkasan hasil
+### 8.6 Ringkasan hasil
 
 | Percobaan | Setting | Akurasi latih | Akurasi validasi | Macro F1 |
 |---|---|---|---|---|
@@ -192,8 +182,18 @@ Akurasi validasinya naik jadi **59,3%** (macro F1 0,59). Kelas yang paling mudah
 
 Dari uji coba ini ada tiga hal yang saya dapat. Pertama, kode di repo acuan harus disesuaikan dulu supaya bisa jalan di Colab. Kedua, setting optimizer sangat berpengaruh. Dengan data dan model yang sama, akurasinya bisa naik dari 13,6% ke 59,3% hanya dengan mengganti optimizer dan membekukan bobot. Ketiga, kalau datanya sedikit, model cepat sekali overfitting. Untuk mendekati hasil repo asli (73%), sepertinya perlu dataset lengkap, augmentasi yang lebih banyak, atau tambahan dropout.
 
-## 8. Sumber
+**Cara menjalankan ulang notebook saya:**
+
+1. Klik tombol **Open in Colab** di bagian atas README.
+2. Ganti runtime ke GPU lewat **Runtime → Change runtime type → T4 GPU**.
+3. Pilih **Runtime → Run all**. Sel di bagian 2 memang sengaja dibiarkan error (itu kode asli dari repo acuan). Kalau eksekusinya berhenti di situ, klik sel di bagian 3 lalu pilih **Runtime → Run cell and below**.
+
+## 9. Sumber
 
 1. Suharjito, Junior, F. A., Koeswandy, Y. P., Debi, Nurhayati, P. W., Asrol, M., & Marimin. (2023). *Annotated Datasets of Oil Palm Fruit Bunch Piles for Ripeness Grading Using Deep Learning.* Scientific Data, 10, 72. DOI: [10.1038/s41597-023-01958-x](https://doi.org/10.1038/s41597-023-01958-x). Akses terbuka: [PMC9899224](https://pmc.ncbi.nlm.nih.gov/articles/PMC9899224/)
 2. Dataset paper di Science Data Bank: DOI [10.57760/sciencedb.j00001.00713](https://doi.org/10.57760/sciencedb.j00001.00713)
 3. Repositori acuan: [github.com/ryanalpha/ripeness-palm-oil](https://github.com/ryanalpha/ripeness-palm-oil)
+
+---
+
+**Isi repositori ini:** `README.md` (review), `Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb` (notebook uji coba di Colab), dan folder `images/` (screenshot uji coba).
