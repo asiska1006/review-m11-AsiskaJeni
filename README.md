@@ -1,8 +1,8 @@
 # Review M11: Klasifikasi Tingkat Kematangan Tandan Buah Segar (TBS) Kelapa Sawit dengan CNN
 
-**Nama:** Asiska Jeni
-**NPM:** 1052600007
-**Mata kuliah:** [isi mata kuliah]
+**Nama:** Asiska Jeni<br>
+**NPM:** 1052600007<br>
+**Mata kuliah:** Implementation of AI
 
 ---
 
