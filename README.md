@@ -120,7 +120,9 @@ Repo acuannya juga punya beberapa kekurangan. README-nya sangat singkat, dan tid
 
 ## 8. Uji Coba di Google Colab
 
-Notebook acuan yang saya coba adalah `MobileNetV1.ipynb` dari repo `ryanalpha/ripeness-palm-oil`. Notebook uji coba saya ada di repo ini (`Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb`) dan bisa dibuka lewat tombol **Open in Colab** di bagian atas README. Saya menjalankannya di Google Colab dengan GPU T4.
+- **Notebook acuan:** `MobileNetV1.ipynb` dari repo `ryanalpha/ripeness-palm-oil`
+- **Notebook uji coba saya:** `Asiska_Jeni_1052600007_uji_coba_mobilenetv1_sawit.ipynb` (ada di repo ini, bisa dibuka lewat tombol **Open in Colab** di bagian atas README)
+- **Runtime:** Google Colab dengan GPU T4
 
 ### 8.1 Menyiapkan repositori dan data
 
